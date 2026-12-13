@@ -1,0 +1,18 @@
+body{margin:0;image-rendering:pixelated;min-height:100vh;display:grid;place-items:center;background:#a9d3f5;transition:background 1s;font-family:'Pixelify Sans',monospace}
+body.night{background:#111a3a}
+image{filter:drop-shadow(0 0 3px #f3e3c3) drop-shadow(0 0 3px #f3e3c3)}
+svg{width:100vw;max-height:100vh;shape-rendering:crispEdges}
+.t{font-family:'UnifrakturMaguntia',serif;fill:#1d1420;stroke:#f3e3c3;stroke-width:8;paint-order:stroke}
+.hit{cursor:pointer}.hit:hover,.hit:focus{filter:brightness(1.25);outline:none}
+.move{transition:transform 1.4s steps(14)}
+.px{font-size:30px;fill:#f3e3c3}
+#pop{position:fixed;inset:0;background:#000a;display:none;place-items:center}
+#card{background:#f3e3c3;color:#2b1a14;border:8px solid #5a3522;padding:28px;max-width:min(420px,80vw);text-align:center;font-size:22px;white-space:pre-line}
+#card svg{width:240px}
+.heart{fill:#e86a92;animation:up 1.8s forwards}
+@keyframes up{to{transform:translateY(-160px);opacity:0}}
+.wag{animation:wag .2s 8 alternate}@keyframes wag{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+#tail{transform-origin:600px 560px}
+#ball{transition:transform .6s}
+#disc{transform-box:view-box;transform-origin:815px 780px}.spin{animation:spin 2s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(orientation:portrait){body:before{content:"turn your phone sideways ♡";position:fixed;top:12px;color:#888}}
