@@ -80,8 +80,7 @@ const pal=(h,t,l,p,k,c='#fff0d8')=>({h,t,l,m:p,H:h=='#17121c'?'#4a3d5c':'#a96f3f
 function person(map,p,home,label){const me={home,state:'home',timer:0};
  me.g=add(sprite(map,p,8),label,()=>visit(me));me.g.classList.add('move');me.go=(x,y)=>me.g.style.transform=`translate(${x}px,${y}px)`;me.go(...home);return me}
 const dress=hairLong.replace('...llllllll...','..llllllllll..').replace('...lll..lll...','.llllllllllll.').replace('...kkk..kkk...','....ss..ss..../...kkk..kkk...');
-const him=person(body,pal('#6b4126','#2b2a30','#c3ab76','#b9765a','#d9d9d6','#2b2a30'),[1100,355],'Christian');
-const her=person(dress,pal('#17121c','#f06c9b','#f06c9b','#c8566b','#ffffff'),[1120,625],'Belle');
+const him=person(body,{...pal('#6b4126','#2b2a30','#c3ab76','#b9765a','#d9d9d6','#2b2a30'),e:'#2f6fd6'},[1100,355],'Christian');const her=person(dress,pal('#17121c','#f06c9b','#f06c9b','#c8566b','#ffffff'),[1120,625],'Belle');
 function visit(p){if(p.state!='home')return;p.state='out';const o=p==him?her:him;
  if(o.state=='out'){clearTimeout(o.timer);p.go(640,440);o.go(560,440);hearts(650,440);p.timer=o.timer=setTimeout(()=>{back(p);back(o)},8000)}
  else{p.go(p==him?680:520,440);p.timer=setTimeout(()=>back(p),20000)}}
